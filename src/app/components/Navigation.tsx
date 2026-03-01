@@ -4,6 +4,7 @@ import logo from '../../assets/39e95c412ab01117e76e1d51f2ff5403cab1cfd6.png';
 interface NavigationProps {
   onLoginClick?: () => void;
   onSignUpClick?: () => void;
+  onRaiseConcernClick?: () => void;
   onNavClick?: (section: string) => void;
 }
 
@@ -11,7 +12,7 @@ interface NavigationProps {
 // Sections with light backgrounds → nav switches to black
 const DARK_SECTIONS = ['hero', 'community-stats', 'footer-section'];
 
-export function Navigation({ onLoginClick, onSignUpClick: _onSignUpClick, onNavClick }: NavigationProps) {
+export function Navigation({ onLoginClick, onSignUpClick: _onSignUpClick, onRaiseConcernClick, onNavClick }: NavigationProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isDark, setIsDark] = useState(true); // hero is dark, so start white
 
@@ -85,7 +86,11 @@ export function Navigation({ onLoginClick, onSignUpClick: _onSignUpClick, onNavC
                 href="#"
                 onClick={(e) => {
                   e.preventDefault();
-                  onNavClick?.(sectionMap[item]);
+                  if (item === 'Raise Concern') {
+                    onRaiseConcernClick?.();
+                  } else {
+                    onNavClick?.(sectionMap[item]);
+                  }
                 }}
                 className={`${textColor} hover:opacity-70 transition-all duration-300`}
                 style={{
@@ -147,7 +152,11 @@ export function Navigation({ onLoginClick, onSignUpClick: _onSignUpClick, onNavC
                 }}
                 onClick={(e) => {
                   e.preventDefault();
-                  onNavClick?.(sectionMap[item]);
+                  if (item === 'Raise Concern') {
+                    onRaiseConcernClick?.();
+                  } else {
+                    onNavClick?.(sectionMap[item]);
+                  }
                   setIsMenuOpen(false);
                 }}
               >

@@ -10,17 +10,19 @@ import { ImpactStories } from './components/ImpactStories';
 import { Footer } from './components/Footer';
 import { Login } from './components/Login';
 import { SignUp } from './components/SignUp';
+import { RaiseConcern } from './components/RaiseConcern';
 import bgImage from '../assets/0644b590a28da90de87cd44bb08d574a39b22246.png';
 
 export default function App() {
   const [showLogin, setShowLogin] = useState(false);
   const [showSignUp, setShowSignUp] = useState(false);
-  
+  const [showRaiseConcern, setShowRaiseConcern] = useState(false);
+
   const homeRef = useRef<HTMLDivElement>(null);
   const aboutRef = useRef<HTMLDivElement>(null);
   const discussionsRef = useRef<HTMLDivElement>(null);
   const impactStoriesRef = useRef<HTMLDivElement>(null);
-  
+
   const scrollToSection = (ref: React.RefObject<HTMLDivElement | null>) => {
     ref.current?.scrollIntoView({ behavior: 'smooth' });
   };
@@ -31,6 +33,10 @@ export default function App() {
 
   if (showSignUp) {
     return <SignUp onBackClick={() => setShowSignUp(false)} onLoginClick={() => { setShowSignUp(false); setShowLogin(true); }} />;
+  }
+
+  if (showRaiseConcern) {
+    return <RaiseConcern onBackClick={() => setShowRaiseConcern(false)} />;
   }
 
   return (
@@ -51,9 +57,10 @@ export default function App() {
         <div className="absolute inset-0 bg-black/45" />
         
         {/* Navigation */}
-        <Navigation 
-          onLoginClick={() => setShowLogin(true)} 
+        <Navigation
+          onLoginClick={() => setShowLogin(true)}
           onSignUpClick={() => setShowSignUp(true)}
+          onRaiseConcernClick={() => setShowRaiseConcern(true)}
           onNavClick={(section) => {
             if (section === 'home') scrollToSection(homeRef);
             if (section === 'about') scrollToSection(aboutRef);
@@ -64,7 +71,10 @@ export default function App() {
         
         {/* Hero Content - Vertically Centered, Left Aligned */}
         <div className="relative z-10 h-full flex items-center">
-          <HeroContent />
+          <HeroContent
+            onShareTeaClick={() => setShowLogin(true)}
+            onRaiseConcernClick={() => setShowRaiseConcern(true)}
+          />
         </div>
       </div>
 
@@ -90,7 +100,9 @@ export default function App() {
       </div>
 
       {/* Call to Action Section */}
-      <CallToAction onLoginClick={() => setShowLogin(true)} />
+      <CallToAction
+        onLoginClick={() => setShowLogin(true)}
+      />
 
       {/* Footer */}
       <Footer 

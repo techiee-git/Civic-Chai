@@ -1,4 +1,8 @@
-export function CallToAction({ onLoginClick }: { onLoginClick?: () => void }) {
+export function CallToAction({
+  onLoginClick
+}: {
+  onLoginClick?: () => void;
+}) {
   return (
     <section
       className="relative w-full py-28 md:py-36 overflow-hidden"
